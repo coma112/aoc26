@@ -31,9 +31,6 @@ function partOne(grid: string[]): number {
   return count;
 }
 
-// Every square, walked in one rotational direction, has exactly one directed
-// edge (dRow, dCol) with dCol > 0 and dRow >= 0. Counting only those edges
-// and completing the square on the same side counts each square once.
 function partTwo(grid: string[]): number {
   const isTree = (row: number, col: number) => grid[row]?.[col] === "#";
   const points = trees(grid);
