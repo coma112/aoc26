@@ -2,6 +2,7 @@ import { lines, readInput } from "../../lib/input.ts";
 
 function fitsPeriod(barcode: string, period: number): boolean {
   const colors: string[] = new Array(period);
+
   for (let i = 0; i < barcode.length; i++) {
     const color = barcode[i];
     if (color === "?") continue;
@@ -16,6 +17,7 @@ function minInstructions(barcode: string): number {
   for (let period = 1; period < barcode.length; period++) {
     if (fitsPeriod(barcode, period)) return period;
   }
+  
   return barcode.length;
 }
 

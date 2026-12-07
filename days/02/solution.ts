@@ -22,6 +22,7 @@ function partOne(program: string): number {
 
 function partTwo(program: string): number {
   const remaining = new Array<number>(N).fill(0);
+
   for (const color of program) {
     remaining[COLORS.indexOf(color)]++;
   }
@@ -32,6 +33,7 @@ function partTwo(program: string): number {
   for (let moves = 0; moves < program.length; moves++) {
     for (let back = 0; back < N; back++) {
       const target = (position - back + N) % N;
+      
       if (remaining[target] > 0) {
         remaining[target]--;
         distance += stepDistance(position, target);

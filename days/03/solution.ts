@@ -4,11 +4,13 @@ type Point = [row: number, col: number];
 
 function trees(grid: string[]): Point[] {
   const points: Point[] = [];
+  
   grid.forEach((line, row) => {
     for (let col = 0; col < line.length; col++) {
       if (line[col] === "#") points.push([row, col]);
     }
   });
+
   return points;
 }
 
@@ -18,8 +20,10 @@ function partOne(grid: string[]): number {
 
   for (let row = 0; row < grid.length; row++) {
     const width = grid[row].length;
+
     for (let left = 0; left < width; left++) {
       if (!isTree(row, left)) continue;
+
       for (let right = left + 1; right < width; right++) {
         if (!isTree(row, right)) continue;
         const bottom = row + (right - left);
